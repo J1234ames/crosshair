@@ -1,6 +1,6 @@
 const modeButton = document.getElementById("mode");
-const modeColors = ["8,166,21","168,171,7","171,12,7"];
-const modeText = ["Easy","Normal","Difficult"];
+const modeColors = ["8,166,21","168,171,7","171,12,7","150,150,150"];
+const modeText = ["Easy","Normal","Difficult","Practice"];
 let mode = 0;
 
 document.addEventListener("mousemove",parallax);
@@ -15,7 +15,7 @@ function parallax(event) {
 };
 function toggleMode() {
   mode++;
-  mode = mode % 3;
+  mode = mode % 4;
   modeButton.style.background = "linear-gradient(to right,rgba(" + modeColors[mode] + ",1),rgba(" + modeColors[mode] + ",0))";
   modeButton.innerHTML = modeText[mode];
 };
