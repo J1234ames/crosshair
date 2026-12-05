@@ -1,0 +1,59 @@
+html {
+  background-color: rgb(240,240,240);
+  font-family: Calibri;
+  margin: 0px;
+}
+#title-text {
+  width: 700px;
+  transform-origin: left;
+  margin: 20px;
+}
+#menu {
+  display: flex;
+  flex-direction: column;
+}
+#menu button {
+  border: none;
+  margin: 5px 5px 5px -40px;
+  transform-origin: left;
+  transition: padding 0.6s;
+  transition-timing-function: cubic-bezier(0.16, 0.65, 0.5, 0.99);
+  width: fit-content;
+  padding: 0em 3em 0em 3em;
+}
+#menu button:not(#mode) {
+  background: linear-gradient(to right,rgba(150,150,150,1),rgba(150,150,150,0));
+}
+#mode {
+  background: linear-gradient(to right,rgba(8,166,21,1),rgba(8,166,21,0));
+}
+#menu button:not(#mode):hover {
+  padding: 0em 4em 0em 4em;
+}
+#mode:hover {
+  padding: 0em 4em 0em 4em;
+}
+#play {
+  height: 70px;
+  font-size: 40px;
+}
+#mode {
+  height: 50px;
+  font-size: 30px;
+}
+#practice {
+  height: 30px;
+  font-size: 20px;
+}
+#users {
+  height: 30px;
+  font-size: 20px;
+}
+#stats {
+  height: 50px;
+  font-size: 30px;
+}
+#mode:active {
+  padding: 0em 3em 0em 3em;
+  transition: padding 0.1s;
+}
