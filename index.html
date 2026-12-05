@@ -1,9 +1,46 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Crosshair</title>
+<title>Crosshair</title>
+<link rel="stylesheet" href="index.css">
 </head>
 <body>
-  
+
+<img id="title-text" class="parallax" src="https://raw.githubusercontent.com/J1234ames/crosshair/refs/heads/main/crosshair-text.png">
+
+<div id="menu" class="parallax">
+<button id="play" class="parallax">Play</button>
+<button id="mode" class="parallax" onclick="toggleMode()">Easy</button>
+<button id="practice" class="parallax">Target Practice</button>
+<button id="users" class="parallax">Users/Leaderboards</button>
+<button id="stats" class="parallax">Stats</button>
+</div>
+
+<p id="test"></p>
+
+<script>
+const modeButton = document.getElementById("mode");
+const modeColors = ["8,166,21","168,171,7","171,12,7"];
+const modeText = ["Easy","Normal","Difficult"];
+let mode = 0;
+
+document.addEventListener("mousemove",parallax);
+
+function parallax(event) {
+  const parallaxItems = document.getElementsByClassName("parallax");
+  for (let i = 0; i < parallaxItems.length; i++) {
+    const x = event.clientX / 90;
+    const y = event.clientY / 90;
+    parallaxItems[i].style.translate = x + "px " + y + "px";
+  };
+};
+function toggleMode() {
+  mode++;
+  mode = mode % 3;
+  modeButton.style.background = "linear-gradient(to right,rgba(" + modeColors[mode] + ",1),rgba(" + modeColors[mode] + ",0))";
+  modeButton.innerHTML = modeText[mode];
+};
+</script>
+
 </body>
 </html>
