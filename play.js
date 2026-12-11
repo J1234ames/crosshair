@@ -3,21 +3,37 @@ const offsetY = window.innerHeight / 2;
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 const grad = ctx.createRadialGradient(offsetX, offsetY, 50, offsetX, offsetY, 250);
-const allowedKeys = ["z", "ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", " "];
+const allowedKeys = ["z", "ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"];
 const platforms = document.getElementById("platforms");
 const crosshair = document.getElementById("crosshair");
+const blackFig = document.getElementById("black-fig");
+const redFig = document.getElementById("red-fig");
+const blueFig = document.getElementById("blue-fig");
+const info = [blackFig, redFig, blueFig, 10, 5, 50];
 let activeKeys = [];
 let x = -375;
 let y = -155;
 let z = 1;
 let xVel = 0;
 let yVel = 0;
-let zVel = 0
+let zVel = 0;
+let firing = 0;
+let fireStage = 1;
+let storeX = 0;
+let storeY = 0;
+let figX = [];
+let tier = [];
+let type = [];
+let trend = [];
+let speed = [];
+let hit = 0;
 
-grad.addColorStop(0, "rgba(150,150,150,0)");
-grad.addColorStop(1, "rgba(150,150,150,0.75)");
+initFigs(60, 21, 3);
 
-setInterval(updatePosition, 5);
+grad.addColorStop(0, "rgba(150, 150, 150, 0)");
+grad.addColorStop(1, "rgba(150, 150, 150, 0.75)");
+
+setInterval(render, 5);
 
 ctx.canvas.width  = window.innerWidth;
 ctx.canvas.height = window.innerHeight;
@@ -25,22 +41,47 @@ ctx.canvas.height = window.innerHeight;
 renderStationary();
 renderDynamic();
 
-document.addEventListener("keydown",addKey);
-document.addEventListener("keyup",removeKey);
+document.addEventListener("keydown", addKey);
+document.addEventListener("keyup", removeKey);
 
-function updatePosition() {
-	move();
+function render() {
+	updateScreenPos();
+    clearCanvas();
+    if (firing == 1) {
+    	fireStage += 0.5;
+        if (hit == 0) {
+        	ctx.beginPath();
+			ctx.arc(offsetX + (x - storeX) * z, offsetY + (y - storeY) * z, 25 / fireStage, 0, 2 * Math.PI);
+			ctx.fillStyle = "black";
+			ctx.fill();
+        }
+        yVel -= 1 / 98;
+        if (fireStage == 25) {
+        	for (let i = figX.length - 1; i >= 0; i--) {
+            	if (Math.abs(figX[i] + storeX) < 2.5 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 6.25) {
+                	figX.splice(i, 1);
+                    tier.splice(i, 1);
+                    type.splice(i, 1);
+                    trend.splice(i, 1);
+                    speed.splice(i, 1);
+                    hit = 1;
+                };
+            };
+        } else if (fireStage == 50) {
+        	fireStage = 1;
+            firing = 0;
+        };
+    };
+	renderStationary();
+	renderDynamic();
+};
+function updateScreenPos() {
 	xVel *= 0.97;
     yVel *= 0.97;
     zVel *= 0.97;
     x += xVel;
     y += yVel;
     z += zVel;
-    clearCanvas();
-	renderStationary();
-	renderDynamic();
-};
-function move() {
     if (activeKeys.includes(allowedKeys[0])) {
    		if (activeKeys.includes(allowedKeys[2]) && z < 10) {
     		zVel += 0.00025 * z;
@@ -61,19 +102,39 @@ function move() {
         if (activeKeys.includes(allowedKeys[4])) {
     		yVel -= 0.05;   
         };
-    }
+    };
 };
 function addKey(event) {
-	if (allowedKeys.includes(event.key) && !activeKeys.includes(event.key)) {
+	if (event.key == " " && firing == 0) {
+    	firing = 1;
+        storeX = x;
+        storeY = y;
+        yVel = 1;
+        hit = 0;
+    } else if (allowedKeys.includes(event.key) && !activeKeys.includes(event.key)) {
         activeKeys.push(event.key);
     };
 };
 function removeKey(event) {
-	activeKeys.splice(activeKeys.indexOf(event.key), 1);
+	if (activeKeys.includes(event.key)) {
+		activeKeys.splice(activeKeys.indexOf(event.key), 1);
+    };
 };
 function renderDynamic() {
 	ctx.globalCompositeOperation = "destination-over";
     
+    for (let i = 0; i < figX.length; i++) {
+    	ctx.drawImage(info[type[i]], (x + figX[i]) * z + offsetX, (y + tier[i] * 79 - 12.5) * z + offsetY, 5 * z, 12.5 * z);
+        speed[i] = Math.random() / info[type[i] + 3];
+        figX[i] += trend[i] * speed[i];
+        if (Math.floor(Math.random() * 1000) == 0) {
+        	trend[i] *= -1;
+        };
+        if ((figX[i] < 5 && trend[i] == -1) || (figX[i] > 740 && trend[i] == 1)) {
+        	trend[i] *= -1;
+            speed[i] = 2;
+        };
+    };
 	ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
 };
 function renderStationary() {
@@ -98,4 +159,24 @@ function renderStationary() {
 };
 function clearCanvas() {
 	ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+};
+function initFigs(blackN, redN, blueN) {
+	for (let i = 0; i < blackN; i++) {
+    	type.push(0);
+    	figX.push(Math.random() * 740 + 5);
+        tier.push(i % 3);
+        trend.push(Math.round(Math.random()) * 2 - 1);
+    }
+    for (let i = 0; i < redN; i++) {
+    	type.push(1);
+    	figX.push(Math.round(Math.random()) * 710 + 20 + Math.random() * 10 - 10);
+        tier.push(i % 3);
+        trend.push(Math.round(Math.random()) * 2 - 1);
+    }
+    for (let i = 0; i < blueN; i++) {
+    	type.push(2);
+    	figX.push(Math.random() * 20 + 365);
+        tier.push(i % 3);
+        trend.push(Math.round(Math.random()) * 2 - 1);
+    }
 };
