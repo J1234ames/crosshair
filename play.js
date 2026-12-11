@@ -56,7 +56,7 @@ function render() {
 			ctx.fill(); 
         }
         yVel -= 1 / 98;
-        if (fireStage == 25) {
+        if (fireStage == 15) {
         	for (let i = figX.length - 1; i >= 0; i--) {
             	if (Math.abs(figX[i] + storeX) < 4 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 6.25) {
                 	figX.splice(i, 1);
@@ -152,7 +152,7 @@ function renderStationary() {
 
 	ctx.globalCompositeOperation = "source-over";
     
-    ctx.drawImage(crosshair, offsetX - 300, 12, 600, 600);
+    ctx.drawImage(crosshair, offsetX - 300, offsetY-300, 600, 600);
 
 	ctx.beginPath();
 	ctx.arc(offsetX,offsetY, 300, 0, 2 * Math.PI);
@@ -184,4 +184,4 @@ function initFigs(blackN, redN, blueN) {
         trend.push(Math.round(Math.random()) * 2 - 1);
         speed.push(1 / 50);
     };
-};
+};  
