@@ -53,18 +53,21 @@ function render() {
         	ctx.beginPath();
 			ctx.arc(offsetX + (x - storeX) * z, offsetY + (y - storeY) * z, 25 / fireStage, 0, 2 * Math.PI);
 			ctx.fillStyle = "black";
-			ctx.fill();
+			ctx.fill(); 
         }
         yVel -= 1 / 98;
         if (fireStage == 25) {
         	for (let i = figX.length - 1; i >= 0; i--) {
-            	if (Math.abs(figX[i] + storeX) < 2.5 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 6.25) {
+            	if (Math.abs(figX[i] + storeX) < 4 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 6.25) {
                 	figX.splice(i, 1);
                     tier.splice(i, 1);
                     type.splice(i, 1);
                     trend.splice(i, 1);
                     speed.splice(i, 1);
                     hit = 1;
+                } else if (Math.abs(figX[i] + storeX) < 30 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 10 && !(type[i] == 2)) {
+                	speed[i] = 2;
+                    trend[i] = Math.sign(figX[i] + storeX);
                 };
             };
         } else if (fireStage == 50) {
@@ -125,14 +128,13 @@ function renderDynamic() {
     
     for (let i = 0; i < figX.length; i++) {
     	ctx.drawImage(info[type[i]], (x + figX[i]) * z + offsetX, (y + tier[i] * 79 - 12.5) * z + offsetY, 5 * z, 12.5 * z);
-        speed[i] = Math.random() / info[type[i] + 3];
+        speed[i] += 0.1 * (((0.5 + Math.random()) / info[type[i] + 3]) - speed[i]);
         figX[i] += trend[i] * speed[i];
         if (Math.floor(Math.random() * 1000) == 0) {
         	trend[i] *= -1;
         };
         if ((figX[i] < 5 && trend[i] == -1) || (figX[i] > 740 && trend[i] == 1)) {
         	trend[i] *= -1;
-            speed[i] = 2;
         };
     };
 	ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
@@ -166,17 +168,20 @@ function initFigs(blackN, redN, blueN) {
     	figX.push(Math.random() * 740 + 5);
         tier.push(i % 3);
         trend.push(Math.round(Math.random()) * 2 - 1);
-    }
+        speed.push(1 / 10);
+    };
     for (let i = 0; i < redN; i++) {
     	type.push(1);
     	figX.push(Math.round(Math.random()) * 710 + 20 + Math.random() * 10 - 10);
         tier.push(i % 3);
         trend.push(Math.round(Math.random()) * 2 - 1);
-    }
+        speed.push(1 / 5);
+    };
     for (let i = 0; i < blueN; i++) {
     	type.push(2);
     	figX.push(Math.random() * 20 + 365);
         tier.push(i % 3);
         trend.push(Math.round(Math.random()) * 2 - 1);
-    }
+        speed.push(1 / 50);
+    };
 };
