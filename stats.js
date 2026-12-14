@@ -11,15 +11,15 @@ const playTime = document.getElementById("play-time");
 displayStats();
 
 function displayStats() {
-  easyWins.innerHTML = localStorage.getItem("easyWins");
-  normalWins.innerHTML = localStorage.getItem("normalWins");
-  difficultWins.innerHTML = localStorage.getItem("difficultWins");
-  losses.innerHTML = localStorage.getItem("losses");
-  enemyKills.innerHTML = localStorage.getItem("enemyKills");
-  friendlyKills.innerHTML = localStorage.getItem("friendlyKills");
-  shots.innerHTML = localStorage.getItem("shots");
-  accuracy.innerHTML = 100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots")) + "%";
-  playTime.innerHTML = localStorage.getItem("playTime");
+  easyWins.innerHTML = "Easy wins: " + localStorage.getItem("easyWins");
+  normalWins.innerHTML = "Normal wins: " + localStorage.getItem("normalWins");
+  difficultWins.innerHTML = "Difficult wins: " + localStorage.getItem("difficultWins");
+  losses.innerHTML = "Losses: " + localStorage.getItem("losses");
+  enemyKills.innerHTML = "Enemy kills: " + localStorage.getItem("enemyKills");
+  friendlyKills.innerHTML = "Friendly kills: " + localStorage.getItem("friendlyKills");
+  shots.innerHTML = "Shots fired: " + localStorage.getItem("shots");
+  accuracy.innerHTML = "Accuracy: " + (100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots"))).toFixed(2) + "%";
+  playTime.innerHTML = "Play time: " + localStorage.getItem("playTime");
 };
 function resetStats() {
   localStorage.setItem("easyWins", 0);
