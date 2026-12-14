@@ -21,6 +21,7 @@ const friendlyDisp = document.getElementById("friendly-disp");
 const friendlyProgress = document.getElementById("friendly-progress");
 const friendlyProgressValue = document.getElementById("friendly-progress-value");
 const info = [blackFig, redFig, blueFig, 15, 7.5, 50];
+const mode = localStorage.getItem("mode");
 let activeKeys = [];
 let x = -375;
 let y = -155;
@@ -39,7 +40,7 @@ let trend = [];
 let speed = [];
 let hit = 0;
 let blackN = 60;
-let redN = localStorage.getItem("redN");
+let redN;
 let kill = 0;
 let indicate = [0, 0, 0];
 let indicateCount = [0, 0, 0];
@@ -47,6 +48,14 @@ let redCount = 0;
 let blackCount = 0;
 let end = 0;
 let endState;
+
+if (mode == "easy") {
+	redN = 6
+} else if (mode == "normal") {
+	redN = 12
+} else if (mode == "difficult") {
+	redN = 24
+}
 
 initFigs();
 
