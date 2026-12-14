@@ -129,8 +129,8 @@ function render() {
 				};
 				localStorage.setItem("losses", losses + 1);
 			};
-			localStorage.setItem("enemyKills", enemyKills + 1);
-			localStorage.setItem("friendlyKills", friendlyKills + 1);
+			localStorage.setItem("enemyKills", enemyKills + redCount);
+			localStorage.setItem("friendlyKills", friendlyKills + blackCount);
 		};
         
     	updateScreenPos();
