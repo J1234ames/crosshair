@@ -277,13 +277,15 @@ function renderDynamic() {
         	};
     	};
     };
-    if (redCount == redN) {
-    	end = 1;
-    	endState = "win";
-    } else if (blackCount == 5) {
-    	end = 1;
-    	endState = ["loss", blackKill, 15];
-    };
+	if (end == 0) {
+  		if (redCount == redN) {
+  		  	end = 1;
+    		endState = "win";
+ 		} else if (blackCount == 5) {
+  		  	end = 1;
+    		endState = ["loss", blackKill, 15];
+    	};
+	};
     ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
 };
 
