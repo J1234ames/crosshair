@@ -48,6 +48,7 @@ let redCount = 0;
 let blackCount = 0;
 let end = 0;
 let endState;
+let endCount = 0;
 
 if (mode == "Easy") {
 	redN = 6
@@ -76,12 +77,61 @@ document.addEventListener("keyup", removeKey);
 function render() {
     clearCanvas();
 	if (end == 1) {
-    	enemyDisp.style.display = "none";
-        enemyProgress.style.display = "none";
-        enemyProgressValue.style.display = "none";
-        friendlyDisp.style.display = "none";
-        friendlyProgress.style.display = "none";
-        friendlyProgressValue.style.display = "none";
+		endCount++;
+		if (endCount == 1) {
+			z = 1;
+            x = 0;
+    		y = 0;
+    		enemyDisp.style.display = "none";
+        	enemyProgress.style.display = "none";
+        	enemyProgressValue.style.display = "none";
+        	friendlyDisp.style.display = "none";
+        	friendlyProgress.style.display = "none";
+        	friendlyProgressValue.style.display = "none";
+			const enemyKills = localStorage.getItem("enemyKills");
+			if (enemyKills == undefined) {
+				localStorage.setItem("enemyKills", 0)
+				enemyKills = 0;
+			};
+			const friendlyKills = localStorage.getItem("friendlyKills");
+			if (friendlyKills == undefined) {
+				localStorage.setItem("friendlyKills", 0)
+				friendlyKills = 0;
+			};
+			if (endState = "win") {
+				if (mode == "Easy") {
+					const easyWins = localStorage.getItem("easyWins");
+					if (easyWins == undefined) {
+						localStorage.setItem("easyWins", 0)
+						easyWins = 0;
+					};
+					localStorage.setItem("easyWins", easyWins + 1);
+				} else if (mode == "Normal") {
+					const normalWins = localStorage.getItem("normalWins");
+					if (normalWins == undefined) {
+						localStorage.setItem("normalWins", 0)
+						normalWins = 0;
+					};
+					localStorage.setItem("normalWins", normalWins + 1);
+				} else if (mode == "Difficult") {
+					const difficultWins = localStorage.getItem("difficultWins");
+					if (difficultWins == undefined) {
+						localStorage.setItem("difficultWins", 0)
+						difficultWins = 0;
+					};
+					localStorage.setItem("difficultWins", difficultWins + 1);
+				};
+			} else {
+				const losses = localStorage.getItem("losses");
+				if (losses == undefined) {
+					localStorage.setItem("losses", 0)
+					losses = 0;
+				};
+				localStorage.setItem("losses", losses + 1);
+			};
+			localStorage.setItem("enemyKills", enemyKills + 1);
+			localStorage.setItem("friendlyKills", friendlyKills + 1);
+		};
         
     	updateScreenPos();
     	renderStationary();
@@ -191,9 +241,6 @@ function renderDynamic() {
            	if (Math.abs(figX[i] + storeX) < 5 && Math.abs((tier[i] * 79 - 12.5) + storeY) < 7) {
             	if (type[i] == 2) {
        				end = 1;
-                    z = 1;
-                	x = 0;
-    				y = 0;
             		endState = ["loss", blueKill, 25];
                 } else {
                 	if (type[i] == 0)
@@ -222,9 +269,6 @@ function renderDynamic() {
 		if (type[i] == 1) {
         	if (Math.abs(figX[i] - figX[tier[i] + figX.length - 3]) < 4) {
        			end = 1;
-                z = 1;
-                x = 0;
-    			y = 0;
             	endState = ["loss", failedProtect, 15];
         	} else if (Math.abs(figX[i] - figX[tier[i] + figX.length - 3]) < 100) {
                 indicate[tier[i]] = 1;
@@ -233,15 +277,9 @@ function renderDynamic() {
     };
     if (redCount == redN) {
     	end = 1;
-        z = 1;
-        x = 0;
-    	y = 0;
     	endState = "win";
     } else if (blackCount == 5) {
     	end = 1;
-        z = 1;
-        x = 0;
-    	y = 0;
     	endState = ["loss", blackKill, 15];
     };
     ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
