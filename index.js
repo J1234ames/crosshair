@@ -18,4 +18,5 @@ function toggleMode() {
   mode = mode % 4;
   modeButton.style.background = "linear-gradient(to right,rgba(" + modeColors[mode] + ",1),rgba(" + modeColors[mode] + ",0))";
   modeButton.innerHTML = modeText[mode];
+  localStorage.setItem("mode", modeText[mode]);
 };
