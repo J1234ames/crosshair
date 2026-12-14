@@ -55,7 +55,7 @@ if (mode == "Easy") {
 	redN = 12
 } else if (mode == "Difficult") {
 	redN = 24
-}
+};
 
 initFigs();
 
