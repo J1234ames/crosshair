@@ -1,1 +1,19 @@
+const easyWins = document.getElementById("easy-wins");
+const normalWins = document.getElementById("normal-wins");
+const difficultWins = document.getElementById("difficult-wins");
+const losses = document.getElementById("losses");
+const enemyKills = document.getElementById("enemy-kills");
+const friendlyKills = document.getElementById("friendly-kills");
+const shots = document.getElementById("shots");
+const accuracy = document.getElementById("accuracy");
+const playTime = document.getElementById("play-time");
 
+easyWins.innerHTML = localStorage.getItem("easyWins");
+normalWins.innerHTML = localStorage.getItem("normalWins");
+difficultWins.innerHTML = localStorage.getItem("difficultWins");
+losses.innerHTML = localStorage.getItem("losses");
+enemyKills.innerHTML = localStorage.getItem("enemyKills");
+friendlyKills.innerHTML = localStorage.getItem("friendlyKills");
+shots.innerHTML = localStorage.getItem("shots");
+accuracy.innerHTML = localStorage.getItem("accuracy");
+playTime.innerHTML = localStorage.getItem("playTime");
