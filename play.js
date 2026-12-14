@@ -49,6 +49,7 @@ let blackCount = 0;
 let end = 0;
 let endState;
 let endCount = 0;
+let shots = 0;
 
 if (mode == "Easy") {
 	redN = 6;
@@ -88,49 +89,7 @@ function render() {
         	friendlyDisp.style.display = "none";
         	friendlyProgress.style.display = "none";
         	friendlyProgressValue.style.display = "none";
-			const enemyKills = parseInt(localStorage.getItem("enemyKills"));
-			if (enemyKills == undefined) {
-				localStorage.setItem("enemyKills", 0)
-				enemyKills = 0;
-			};
-			const friendlyKills = parseInt(localStorage.getItem("friendlyKills"));
-			if (friendlyKills == undefined) {
-				localStorage.setItem("friendlyKills", 0)
-				friendlyKills = 0;
-			};
-			if (endState == "win") {
-				if (mode == "Easy") {
-					const easyWins = parseInt(localStorage.getItem("easyWins"));
-					if (easyWins == undefined) {
-						localStorage.setItem("easyWins", 0)
-						easyWins = 0;
-					};
-					localStorage.setItem("easyWins", easyWins + 1);
-				} else if (mode == "Normal") {
-					const normalWins = parseInt(localStorage.getItem("normalWins"));
-					if (normalWins == undefined) {
-						localStorage.setItem("normalWins", 0)
-						normalWins = 0;
-					};
-					localStorage.setItem("normalWins", normalWins + 1);
-				} else if (mode == "Difficult") {
-					const difficultWins = parseInt(localStorage.getItem("difficultWins"));
-					if (difficultWins == undefined) {
-						localStorage.setItem("difficultWins", 0)
-						difficultWins = 0;
-					};
-					localStorage.setItem("difficultWins", difficultWins + 1);
-				};
-			} else {
-				const losses = parseInt(localStorage.getItem("losses"));
-				if (losses == undefined) {
-					localStorage.setItem("losses", 0)
-					losses = 0;
-				};
-				localStorage.setItem("losses", losses + 1);
-			};
-			localStorage.setItem("enemyKills", enemyKills + redCount);
-			localStorage.setItem("friendlyKills", friendlyKills + blackCount);
+			updateStats();
 		};
         
     	updateScreenPos();
@@ -216,6 +175,7 @@ function updateScreenPos() {
 
 function addKey(event) {
 	if (event.key == " " && firing == 0) {
+		shots++;
     	firing = 1;
         storeX = x;
         storeY = y;
@@ -344,4 +304,55 @@ function renderText() {
         ctx.drawImage(lossText, (x - 250) * z + offsetX, (y - 72) * z + offsetY, 500 * z, 67 * z);
         ctx.drawImage(endState[1], (x - 250) * z + offsetX, (y + 5) * z + offsetY, 500 * z, endState[2] * z);
     }
+};
+function updateStats() {
+		const enemyKills = parseInt(localStorage.getItem("enemyKills"));
+		if (enemyKills == undefined) {
+			localStorage.setItem("enemyKills", 0)
+			enemyKills = 0;
+		};
+		const friendlyKills = parseInt(localStorage.getItem("friendlyKills"));
+		if (friendlyKills == undefined) {
+			localStorage.setItem("friendlyKills", 0)
+			friendlyKills = 0;
+		};
+		const totalShots = parseInt(localStorage.getItem("shots"));
+		if (totalShots == undefined) {
+			localStorage.setItem("shots", 0)
+			totalShots = 0;
+		};
+		if (endState == "win") {
+			if (mode == "Easy") {
+				const easyWins = parseInt(localStorage.getItem("easyWins"));
+				if (easyWins == undefined) {
+					localStorage.setItem("easyWins", 0)
+					easyWins = 0;
+				};
+				localStorage.setItem("easyWins", easyWins + 1);
+			} else if (mode == "Normal") {
+				const normalWins = parseInt(localStorage.getItem("normalWins"));
+				if (normalWins == undefined) {
+					localStorage.setItem("normalWins", 0)
+					normalWins = 0;
+				};
+				localStorage.setItem("normalWins", normalWins + 1);
+			} else if (mode == "Difficult") {
+				const difficultWins = parseInt(localStorage.getItem("difficultWins"));
+			if (difficultWins == undefined) {
+				localStorage.setItem("difficultWins", 0)
+				difficultWins = 0;
+			};
+			localStorage.setItem("difficultWins", difficultWins + 1);
+		};
+	} else {
+		const losses = parseInt(localStorage.getItem("losses"));
+		if (losses == undefined) {
+			localStorage.setItem("losses", 0)
+			losses = 0;
+		};
+		localStorage.setItem("losses", losses + 1);
+	};
+	localStorage.setItem("enemyKills", enemyKills + redCount);
+	localStorage.setItem("friendlyKills", friendlyKills + blackCount);
+	localStorage.setItem("shots", totalShots + shots);
 };
