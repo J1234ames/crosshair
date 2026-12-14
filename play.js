@@ -270,6 +270,8 @@ function renderDynamic() {
         	if (Math.abs(figX[i] - figX[tier[i] + figX.length - 3]) < 4) {
        			end = 1;
             	endState = ["loss", failedProtect, 15];
+			} else if (Math.abs(figX[i] - figX[tier[i] + figX.length - 3]) < 25) {
+				speed[i] = 2;
         	} else if (Math.abs(figX[i] - figX[tier[i] + figX.length - 3]) < 100) {
                 indicate[tier[i]] = 1;
         	};
