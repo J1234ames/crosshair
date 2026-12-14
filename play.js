@@ -14,6 +14,12 @@ const winText = document.getElementById("win-text");
 const blueKill = document.getElementById("blue-kill");
 const blackKill = document.getElementById("black-kill");
 const failedProtect = document.getElementById("failed-protect");
+const enemyDisp = document.getElementById("enemy-disp");
+const enemyProgress = document.getElementById("enemy-progress");
+const enemyProgressValue = document.getElementById("enemy-progress-value");
+const friendlyDisp = document.getElementById("friendly-disp");
+const friendlyProgress = document.getElementById("friendly-progress");
+const friendlyProgressValue = document.getElementById("friendly-progress-value");
 const info = [blackFig, redFig, blueFig, 15, 7.5, 50];
 let activeKeys = [];
 let x = -375;
@@ -33,7 +39,7 @@ let trend = [];
 let speed = [];
 let hit = 0;
 let blackN = 60;
-let redN = 12;
+let redN = 21;
 let kill = 0;
 let indicate = [0, 0, 0];
 let indicateCount = [0, 0, 0];
@@ -61,10 +67,21 @@ document.addEventListener("keyup", removeKey);
 function render() {
     clearCanvas();
 	if (end == 1) {
+    	enemyDisp.style.display = "none";
+        enemyProgress.style.display = "none";
+        enemyProgressValue.style.display = "none";
+        friendlyDisp.style.display = "none";
+        friendlyProgress.style.display = "none";
+        friendlyProgressValue.style.display = "none";
+        
     	updateScreenPos();
     	renderStationary();
         renderText();
     } else {
+    	enemyDisp.innerHTML = "Enemy Kills: " + redCount + "/" + redN;
+    	enemyProgressValue.style.width = (100 * redCount / redN) + "%";
+    	friendlyDisp.innerHTML = "Friendly Kills: " + blackCount + "/5";
+    	friendlyProgressValue.style.width = (100 * blackCount / 5) + "%";
 		updateScreenPos();
     	if (firing == 1) {
     		fireStage += 0.5;
