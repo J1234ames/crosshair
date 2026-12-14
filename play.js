@@ -51,11 +51,11 @@ let endState;
 let endCount = 0;
 
 if (mode == "Easy") {
-	redN = 6
+	redN = 6;
 } else if (mode == "Normal") {
-	redN = 12
+	redN = 12;
 } else if (mode == "Difficult") {
-	redN = 24
+	redN = 24;
 };
 
 initFigs();
@@ -88,33 +88,33 @@ function render() {
         	friendlyDisp.style.display = "none";
         	friendlyProgress.style.display = "none";
         	friendlyProgressValue.style.display = "none";
-			const enemyKills = localStorage.getItem("enemyKills");
+			const enemyKills = parseInt(localStorage.getItem("enemyKills"));
 			if (enemyKills == undefined) {
 				localStorage.setItem("enemyKills", 0)
 				enemyKills = 0;
 			};
-			const friendlyKills = localStorage.getItem("friendlyKills");
+			const friendlyKills = parseInt(localStorage.getItem("friendlyKills"));
 			if (friendlyKills == undefined) {
 				localStorage.setItem("friendlyKills", 0)
 				friendlyKills = 0;
 			};
 			if (endState = "win") {
 				if (mode == "Easy") {
-					const easyWins = localStorage.getItem("easyWins");
+					const easyWins = parseInt(localStorage.getItem("easyWins"));
 					if (easyWins == undefined) {
 						localStorage.setItem("easyWins", 0)
 						easyWins = 0;
 					};
 					localStorage.setItem("easyWins", easyWins + 1);
 				} else if (mode == "Normal") {
-					const normalWins = localStorage.getItem("normalWins");
+					const normalWins = parseInt(localStorage.getItem("normalWins"));
 					if (normalWins == undefined) {
 						localStorage.setItem("normalWins", 0)
 						normalWins = 0;
 					};
 					localStorage.setItem("normalWins", normalWins + 1);
 				} else if (mode == "Difficult") {
-					const difficultWins = localStorage.getItem("difficultWins");
+					const difficultWins = parseInt(localStorage.getItem("difficultWins"));
 					if (difficultWins == undefined) {
 						localStorage.setItem("difficultWins", 0)
 						difficultWins = 0;
@@ -122,7 +122,7 @@ function render() {
 					localStorage.setItem("difficultWins", difficultWins + 1);
 				};
 			} else {
-				const losses = localStorage.getItem("losses");
+				const losses = parseInt(localStorage.getItem("losses"));
 				if (losses == undefined) {
 					localStorage.setItem("losses", 0)
 					losses = 0;
