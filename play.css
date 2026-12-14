@@ -39,7 +39,7 @@ img {
   margin-left: 20px;
 }
 #enemy-progress-value {
-  background-image: linear-gradient(to right, rgb(200,200,200), rgb(0, 105, 4));
+  background-image: linear-gradient(to right, rgb(100,100,100), rgb(0, 105, 4));
 }
 #friendly-disp {
   margin-top: 85px;
@@ -50,5 +50,5 @@ img {
   margin-left: 20px;
 }
 #friendly-progress-value {
-  background-image: linear-gradient(to right, rgb(200,200,200), rgb(177, 0, 0));
+  background-image: linear-gradient(to right, rgb(100,100,100), rgb(177, 0, 0));
 }
