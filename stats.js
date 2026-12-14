@@ -18,7 +18,7 @@ function displayStats() {
   enemyKills.innerHTML = localStorage.getItem("enemyKills");
   friendlyKills.innerHTML = localStorage.getItem("friendlyKills");
   shots.innerHTML = localStorage.getItem("shots");
-  accuracy.innerHTML = localStorage.getItem("accuracy");
+  accuracy.innerHTML = 100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots")) + "%";
   playTime.innerHTML = localStorage.getItem("playTime");
 };
 function resetStats() {
@@ -29,7 +29,6 @@ function resetStats() {
   localStorage.setItem("enemyKills", 0);
   localStorage.setItem("friendlyKills", 0);
   localStorage.setItem("shots", 0);
-  localStorage.setItem("accuracy", 0);
   localStorage.setItem("playTime", 0);
   displayStats();
 };
