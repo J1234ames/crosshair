@@ -98,7 +98,7 @@ function render() {
 				localStorage.setItem("friendlyKills", 0)
 				friendlyKills = 0;
 			};
-			if (endState = "win") {
+			if (endState == "win") {
 				if (mode == "Easy") {
 					const easyWins = parseInt(localStorage.getItem("easyWins"));
 					if (easyWins == undefined) {
@@ -277,16 +277,14 @@ function renderDynamic() {
         	};
     	};
     };
-	if (end == 0) {
-  		if (redCount == redN) {
-  		  	end = 1;
-    		endState = "win";
- 		} else if (blackCount == 5) {
-  		  	end = 1;
-    		endState = ["loss", blackKill, 15];
-    	};
+	if (redCount == redN) {
+  		end = 1;
+		endState = "win";
+ 	} else if (blackCount == 5) {
+  		end = 1;
+		endState = ["loss", blackKill, 15];
 	};
-    ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
+	ctx.drawImage(platforms, x * z + offsetX, y * z + offsetY, 750 * z, 200 * z);
 };
 
 function renderStationary() {
