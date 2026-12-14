@@ -49,11 +49,11 @@ let blackCount = 0;
 let end = 0;
 let endState;
 
-if (mode == "easy") {
+if (mode == "Easy") {
 	redN = 6
-} else if (mode == "normal") {
+} else if (mode == "Normal") {
 	redN = 12
-} else if (mode == "difficult") {
+} else if (mode == "Difficult") {
 	redN = 24
 }
 
