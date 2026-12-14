@@ -1,12 +1,8 @@
-html {
- background: rgb(240,240,240);
+* {
+  margin: 0px;
 }
-#game-box {
-  width: 98vw;
-  height: 97vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+html {
+  background: rgb(240,240,240);
 }
 img {
   display: none;
@@ -14,4 +10,45 @@ img {
 #game-canvas {
   border: 2px solid black;
   position: absolute;
+}
+.disp {
+  color: rgb(200, 200, 200);
+  position: absolute;
+  font-family: Calibri;
+  font-size: 30px;
+}
+.progress {
+  background-color: rgb(150, 150, 150);
+  border-radius: 5px;
+  height: 15px;
+  position: absolute;
+  width: 150px;
+}
+.progress-value {
+  position: absolute;
+  height: 15px;
+  border-radius: 5px;
+  background-size: 150px 100%;
+}
+#enemy-disp {
+  margin-top: 20px;
+  margin-left: 20px;
+}
+#enemy-progress {
+  margin-top: 55px;
+  margin-left: 20px;
+}
+#enemy-progress-value {
+  background-image: linear-gradient(to right, rgb(200,200,200), rgb(0, 105, 4));
+}
+#friendly-disp {
+  margin-top: 85px;
+  margin-left: 20px;
+}
+#friendly-progress {
+  margin-top: 120px;
+  margin-left: 20px;
+}
+#friendly-progress-value {
+  background-image: linear-gradient(to right, rgb(200,200,200), rgb(177, 0, 0));
 }
