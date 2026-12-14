@@ -3,6 +3,8 @@ const modeColors = ["8,166,21","168,171,7","171,12,7","150,150,150"];
 const modeText = ["Easy","Normal","Difficult","Practice"];
 let mode = 0;
 
+localStorage.setItem("mode", modeText[mode]);
+
 document.addEventListener("mousemove",parallax);
 
 function parallax(event) {
