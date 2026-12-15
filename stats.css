@@ -1,6 +1,7 @@
 #stat-box {
   display: flex;
   flex-direction: column;
+  font-family: Calibri;
 }
 .button {
   cursor: crosshair;
@@ -18,4 +19,6 @@
 }
 #reset {
   margin-top: 100px;
+  height: 40px;
+  font-size: 30px;
 }
