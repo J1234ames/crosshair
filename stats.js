@@ -12,6 +12,7 @@ let playTimeDisp = "";
 displayStats();
 
 function displayStats() {
+  playTimeDisp = "";
   easyWins.innerHTML = "Easy wins: " + localStorage.getItem("easyWins");
   normalWins.innerHTML = "Normal wins: " + localStorage.getItem("normalWins");
   difficultWins.innerHTML = "Difficult wins: " + localStorage.getItem("difficultWins");
