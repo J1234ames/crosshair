@@ -22,7 +22,6 @@ const friendlyProgress = document.getElementById("friendly-progress");
 const friendlyProgressValue = document.getElementById("friendly-progress-value");
 const info = [blackFig, redFig, blueFig, 15, 7.5, 50];
 const mode = localStorage.getItem("mode");
-const d = new Date();
 const beginTime = d.getTime();
 let activeKeys = [];
 let x = -375;
@@ -53,6 +52,7 @@ let endState;
 let endCount = 0;
 let shots = 0;
 let endTime;
+let d = new Date();
 
 if (mode == "Easy") {
 	redN = 6;
@@ -309,6 +309,7 @@ function renderText() {
     }
 };
 function updateStats() {
+		d = new Date();
 		endTime = d.getTime();
 		const playTime = parseInt(localStorage.getItem("playTime"));
 		if (playTime == undefined) {
