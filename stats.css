@@ -1,7 +1,15 @@
+#stats-img {
+  margin: 20px;
+  width: 400px;
+}
 #stat-box {
   display: flex;
   flex-direction: column;
   font-family: Calibri;
+  margin: 20px;
+}
+#stat-box div {
+  font-size: 20px;
 }
 .button {
   cursor: crosshair;
@@ -19,6 +27,16 @@
 }
 #reset {
   margin-top: 100px;
+  height: 30px;
+  font-size: 20px;
+}
+#exit {
+  margin-top: 5px;
   height: 40px;
   font-size: 30px;
+}
+a {
+  cursor: crosshair;
+  text-decoration: none;
+  color: black;
 }
