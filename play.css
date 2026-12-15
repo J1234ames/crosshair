@@ -54,6 +54,7 @@ img {
 }
 .button {
   cursor: crosshair;
+  position: absolute;
   border: none;
   margin: 5px 5px 5px -40px;
   transform-origin: left;
@@ -67,7 +68,7 @@ img {
   padding: 0em 4em 0em 4em;
 }
 #exit {
-  margin-top: 500px;
+  margin-top: 1000px;
   height: 40px;
   font-size: 30px;
 }
