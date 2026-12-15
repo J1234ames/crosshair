@@ -68,7 +68,11 @@ img {
   padding: 0em 4em 0em 4em;
 }
 #exit {
-  margin-top: 1000px;
+  margin-top: 400px;
   height: 40px;
   font-size: 30px;
+}
+a {
+  text-decoration: none;
+  color: black;
 }
