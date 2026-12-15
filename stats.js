@@ -7,6 +7,7 @@ const friendlyKills = document.getElementById("friendly-kills");
 const shots = document.getElementById("shots");
 const accuracy = document.getElementById("accuracy");
 const playTime = document.getElementById("play-time");
+let playTimeDisp = "";
 
 displayStats();
 
@@ -19,7 +20,11 @@ function displayStats() {
   friendlyKills.innerHTML = "Friendly kills: " + localStorage.getItem("friendlyKills");
   shots.innerHTML = "Shots fired: " + localStorage.getItem("shots");
   accuracy.innerHTML = "Accuracy: " + (100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots"))).toFixed(2) + "%";
-  playTime.innerHTML = "Play time: " + localStorage.getItem("playTime");
+  if (parseInt(localStorage.getItem("playTime")) >= 60) {
+    playTimeDisp += Math.floor(parseInt(localStorage.getItem("playTime")) / 60000) + "m ";
+  };
+  playTimeDisp += Math.floor(parseInt(localStorage.getItem("playTime") % 60000) / 1000) + "s";
+  playTime.innerHTML = "Play time: " + playTimeDisp;
 };
 function resetStats() {
   localStorage.setItem("easyWins", 0);
