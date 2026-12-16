@@ -311,6 +311,7 @@ function renderText() {
 };
 
 function updateStats() {
+	if (!(mode == "Practice")) {
 		d = new Date();
 		endTime = d.getTime();
 		const playTime = parseInt(localStorage.getItem("playTime"));
@@ -356,18 +357,19 @@ function updateStats() {
 			};
 			localStorage.setItem("difficultWins", difficultWins + 1);
 		};
-	} else {
+		} else {
 		const losses = parseInt(localStorage.getItem("losses"));
 		if (losses == undefined) {
 			localStorage.setItem("losses", 0)
 			losses = 0;
 		};
 		localStorage.setItem("losses", losses + 1);
+		};
+		localStorage.setItem("enemyKills", enemyKills + redCount);
+		localStorage.setItem("friendlyKills", friendlyKills + blackCount);
+		localStorage.setItem("shots", totalShots + shots);
+		localStorage.setItem("playTime", playTime + endTime - beginTime);
 	};
-	localStorage.setItem("enemyKills", enemyKills + redCount);
-	localStorage.setItem("friendlyKills", friendlyKills + blackCount);
-	localStorage.setItem("shots", totalShots + shots);
-	localStorage.setItem("playTime", playTime + endTime - beginTime);
 };
 
 function exit() {
