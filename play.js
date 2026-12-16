@@ -56,7 +56,7 @@ const beginTime = d.getTime();
 
 if (mode == "Easy") {
 	redN = 6;
-} else if (mode == "Normal") {
+} else if (mode == "Normal" || mode == "Practice") {
 	redN = 12;
 } else if (mode == "Difficult") {
 	redN = 24;
