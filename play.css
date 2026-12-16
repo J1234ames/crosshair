@@ -63,6 +63,7 @@ img {
   width: fit-content;
   padding: 0em 3em 0em 3em;  
   background: linear-gradient(to right,rgba(150,150,150,1),rgba(150,150,150,0));
+  color: rgb(200, 200, 200);
 }
 .button:hover {
   padding: 0em 4em 0em 4em;
@@ -71,9 +72,4 @@ img {
   margin-top: 600px;
   height: 40px;
   font-size: 30px;
-}
-a {
-  cursor: crosshair;
-  text-decoration: none;
-  color: rgb(200, 200, 200);
 }
