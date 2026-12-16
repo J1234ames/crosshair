@@ -20,7 +20,11 @@ function displayStats() {
   enemyKills.innerHTML = "Enemy kills: " + localStorage.getItem("enemyKills");
   friendlyKills.innerHTML = "Friendly kills: " + localStorage.getItem("friendlyKills");
   shots.innerHTML = "Shots fired: " + localStorage.getItem("shots");
-  accuracy.innerHTML = "Accuracy: " + (100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots"))).toFixed(2) + "%";
+  if (parseInt(localStorage.getItem("shots")) == 0) {
+    accuracy.innerHTML = "0%";
+  } else {
+    accuracy.innerHTML = "Accuracy: " + (100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots"))).toFixed(2) + "%";
+  };
   if (parseInt(localStorage.getItem("playTime")) >= 60000) {
     playTimeDisp += Math.floor(parseInt(localStorage.getItem("playTime")) / 60000) + "m ";
   };
