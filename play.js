@@ -298,6 +298,7 @@ function initFigs() {
         speed.push(1 / 50);
     };
 };  
+
 function renderText() {
 	ctx.globalCompositeOperation = "destination-over";
     
@@ -308,6 +309,7 @@ function renderText() {
         ctx.drawImage(endState[1], (x - 250) * z + offsetX, (y + 5) * z + offsetY, 500 * z, endState[2] * z);
     }
 };
+
 function updateStats() {
 		d = new Date();
 		endTime = d.getTime();
@@ -366,4 +368,9 @@ function updateStats() {
 	localStorage.setItem("friendlyKills", friendlyKills + blackCount);
 	localStorage.setItem("shots", totalShots + shots);
 	localStorage.setItem("playTime", playTime + endTime - beginTime);
+};
+
+function exit() {
+	updateStats();
+	location.href = "index.html";
 };
