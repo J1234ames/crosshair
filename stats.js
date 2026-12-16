@@ -21,7 +21,7 @@ function displayStats() {
   friendlyKills.innerHTML = "Friendly kills: " + localStorage.getItem("friendlyKills");
   shots.innerHTML = "Shots fired: " + localStorage.getItem("shots");
   if (parseInt(localStorage.getItem("shots")) == 0) {
-    accuracy.innerHTML = "0%";
+    accuracy.innerHTML = "Accuracy: 0%";
   } else {
     accuracy.innerHTML = "Accuracy: " + (100 * parseInt(localStorage.getItem("enemyKills")) / parseInt(localStorage.getItem("shots"))).toFixed(2) + "%";
   };
